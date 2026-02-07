@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact Us - MediCare</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: { colors: { primary: '#4F46E5', secondary: '#ec4899' }, fontFamily: { sans: ['Outfit', 'sans-serif'] } }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-gray-50 text-slate-800 antialiased selection:bg-primary selection:text-white">
+
+    <nav
+        class="fixed w-full z-10 glass-panel bg-white/80 backdrop-blur-md border-b border-gray-100 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <a href="index.html" class="flex items-center gap-2 group">
+                    <div
+                        class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center text-white font-bold group-hover:scale-110 transition-transform">
+                        M</div>
+                    <span class="font-bold text-xl tracking-tight text-slate-900">MediCare</span>
+                </a>
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="index.html#features"
+                        class="text-sm font-medium text-slate-600 hover:text-primary transition-colors">Features</a>
+                    <a href="about.html"
+                        class="text-sm font-medium text-slate-600 hover:text-primary transition-colors">About</a>
+                    <a href="services.html"
+                        class="text-sm font-medium text-slate-600 hover:text-primary transition-colors">Services</a>
+                    <a href="contact.html" class="text-sm font-medium text-primary transition-colors">Contact</a>
+                </div>
+                <div class="hidden md:flex gap-4">
+                    <a href="login.html"
+                        class="px-5 py-2.5 rounded-full text-sm font-medium text-slate-600 hover:text-primary transition-colors">Log
+                        In</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="min-h-screen pt-32 pb-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16">
+
+                <!-- Contact Info -->
+                <div class="animate-on-scroll">
+                    <h1 class="text-4xl font-bold text-slate-900 mb-6">Get in touch</h1>
+                    <p class="text-xl text-slate-600 mb-10">Have questions about our enterprise solutions? Need support?
+                        We're here to help.</p>
+
+                    <div class="space-y-8">
+                        <div class="flex items-start gap-4">
+                            <div
+                                class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary text-xl">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-slate-900 text-lg">Headquarters</h3>
+                                <p class="text-slate-600">123 Health Tech Blvd,<br>Innovation District, CA 94043</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div
+                                class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary text-xl">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-slate-900 text-lg">Email Us</h3>
+                                <p class="text-slate-600">hello@medicare.app<br>support@medicare.app</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div
+                                class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary text-xl">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-slate-900 text-lg">Call Us</h3>
+                                <p class="text-slate-600">+1 (888) 123-4567<br>Mon-Fri, 9am - 6pm PST</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="bg-white p-8 rounded-3xl shadow-xl border border-gray-100 animate-on-scroll delay-100">
+                    <form class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-2">First Name</label>
+                                <input type="text"
+                                    class="w-full px-4 py-3 rounded-xl border border-gray-200 outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
+                                    placeholder="John">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-2">Last Name</label>
+                                <input type="text"
+                                    class="w-full px-4 py-3 rounded-xl border border-gray-200 outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
+                                    placeholder="Doe">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">Email Address</label>
+                            <input type="email"
+                                class="w-full px-4 py-3 rounded-xl border border-gray-200 outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
+                                placeholder="john@example.com">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">Message</label>
+                            <textarea rows="4"
+                                class="w-full px-4 py-3 rounded-xl border border-gray-200 outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
+                                placeholder="How can we help?"></textarea>
+                        </div>
+                        <button type="button"
+                            class="w-full py-4 bg-slate-900 text-white font-bold rounded-xl hover:bg-slate-800 transition-all">Send
+                            Message</button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Map & Hours -->
+        <section class="py-24 bg-slate-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-2 gap-8">
+                    <!-- Map -->
+                    <div class="bg-white p-2 rounded-3xl shadow-lg h-[400px] animate-on-scroll">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3168.628236556408!2d-122.08374688469227!3d37.42199997982461!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x808fba02425dad8f%3A0x6c296c66619367e0!2sGoogleplex!5e0!3m2!1sen!2sus!4v1647898516087!5m2!1sen!2sus"
+                            width="100%" height="100%" loading="lazy"
+                            class="rounded-2xl grayscale hover:grayscale-0 transition-all duration-700"></iframe>
+                    </div>
+
+                    <!-- Hours -->
+                    <div
+                        class="bg-white p-8 rounded-3xl shadow-lg flex flex-col justify-center animate-on-scroll delay-100">
+                        <h3 class="text-2xl font-bold text-slate-900 mb-6">Office Hours</h3>
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center pb-4 border-b border-gray-100">
+                                <span class="font-medium text-slate-600">Monday - Friday</span>
+                                <span class="font-bold text-slate-900">09:00 AM - 06:00 PM</span>
+                            </div>
+                            <div class="flex justify-between items-center pb-4 border-b border-gray-100">
+                                <span class="font-medium text-slate-600">Saturday</span>
+                                <span class="font-bold text-slate-900">10:00 AM - 04:00 PM</span>
+                            </div>
+                            <div class="flex justify-between items-center pb-4 border-b border-gray-100">
+                                <span class="font-medium text-slate-600">Sunday</span>
+                                <span class="text-red-500 font-bold">Closed</span>
+                            </div>
+                        </div>
+                        <div class="mt-8 p-4 bg-primary/10 rounded-xl flex gap-4 items-start">
+                            <i class="fas fa-info-circle text-primary mt-1"></i>
+                            <p class="text-sm text-slate-600">Emergency support is available 24/7 for Enterprise clients
+                                via the dedicated hotline.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Support FAQ -->
+        <section class="py-24 bg-white">
+            <div class="max-w-3xl mx-auto px-4">
+                <h2 class="text-3xl font-bold text-center mb-12 animate-on-scroll">Frequently Asked Questions</h2>
+                <div class="space-y-4">
+                    <div
+                        class="border border-gray-200 rounded-2xl p-6 hover:border-primary/50 transition-colors animate-on-scroll">
+                        <h4 class="font-bold text-lg mb-2">What is the typical response time?</h4>
+                        <p class="text-slate-600">For standard inquiries, we aim to respond within 24 hours. Priority
+                            support gets a response within 1 hour.</p>
+                    </div>
+                    <div
+                        class="border border-gray-200 rounded-2xl p-6 hover:border-primary/50 transition-colors animate-on-scroll delay-100">
+                        <h4 class="font-bold text-lg mb-2">Do you offer on-site training?</h4>
+                        <p class="text-slate-600">Yes, our Enterprise packages include 3 days of on-site training for
+                            your staff.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+</body>
+
+</html>

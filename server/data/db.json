@@ -1,0 +1,117 @@
+{
+  "users": [
+    {
+      "id": "O36TS390ojR08ytKmTEUW",
+      "name": "Test User",
+      "email": "test944604118@example.com",
+      "passwordHash": "$2a$10$TkrJU9C64zntYXipd61S0em8UujIfUL9C216hyXrKoGkmXWjncA2.",
+      "createdAt": "2025-12-23T19:27:31.948Z"
+    },
+    {
+      "id": "dwVl_yhHsqQlJYRByVnmL",
+      "name": "alex",
+      "email": "alex@gmail.com",
+      "passwordHash": "$2a$10$UrqD3KoOn/0oy.z74yKWk.ntLkyldGY9zFfaX4.gq5pGz6ciEnrkK",
+      "createdAt": "2025-12-23T19:29:04.221Z"
+    },
+    {
+      "id": "H6PSnzNOCYHGU7SS5aLYI",
+      "name": "Demo User",
+      "email": "user1766558817583@example.com",
+      "passwordHash": "$2a$10$Kp5pHAWS9Bzve.TlrUZkZOdbHg5Xt94MW2MM2RWs2gyptlAusTiR.",
+      "createdAt": "2025-12-24T06:46:57.702Z"
+    },
+    {
+      "id": "i2zYCmCE_0Yk-5Fg-w4Si",
+      "name": "Smoke Test",
+      "email": "smokec173ab58@test.com",
+      "passwordHash": "$2a$10$urPe4qDNgTq6mm93G6uomOApVVzciiXrzTFeYZAIf44X.rgGuD7hq",
+      "createdAt": "2025-12-24T09:11:24.119Z"
+    },
+    {
+      "id": "R1bASxf2xzi_VxG9qomFY",
+      "name": "Smoke Test",
+      "email": "smoke987a3ff3@test.com",
+      "passwordHash": "$2a$10$.IrqRtuaK0oWbfEIZnukF.qZVKPvUn6875ptDH/HUlRZp7BRs3Wpq",
+      "createdAt": "2025-12-24T10:14:48.733Z"
+    }
+  ],
+  "patients": [
+    {
+      "id": "Rsn4nR7vSSm9jbWcJ8E3o",
+      "userId": "O36TS390ojR08ytKmTEUW",
+      "name": "Jane Doe",
+      "dob": null,
+      "gender": null,
+      "phone": "555-0001",
+      "email": "jane@example.com",
+      "address": null,
+      "notes": null,
+      "createdAt": "2025-12-23T19:27:32.256Z",
+      "updatedAt": "2025-12-23T19:27:32.256Z"
+    },
+    {
+      "id": "4zoucLyQoKlJReQCUv_qp",
+      "userId": "H6PSnzNOCYHGU7SS5aLYI",
+      "name": "John Patient",
+      "dob": null,
+      "gender": null,
+      "phone": "555-0101",
+      "email": "john.patient@example.com",
+      "address": null,
+      "notes": null,
+      "createdAt": "2025-12-24T06:46:57.809Z",
+      "updatedAt": "2025-12-24T06:46:57.809Z"
+    },
+    {
+      "id": "j3jQRfffgH_oJmj-uRP9j",
+      "userId": "dwVl_yhHsqQlJYRByVnmL",
+      "name": "karan",
+      "dob": "2025-12-10",
+      "gender": "male",
+      "phone": "7894561230",
+      "email": "akar@gmail.com",
+      "address": "xyz",
+      "notes": "hello",
+      "createdAt": "2025-12-24T06:48:10.454Z",
+      "updatedAt": "2025-12-24T06:48:10.454Z"
+    }
+  ],
+  "appointments": [],
+  "prescriptions": [
+    {
+      "id": "YOdtehkP7kDwAQmGlXmFz",
+      "userId": "H6PSnzNOCYHGU7SS5aLYI",
+      "patientId": "4zoucLyQoKlJReQCUv_qp",
+      "medication": "Ibuprofen",
+      "dosage": "200mg",
+      "frequency": "2x daily",
+      "startDate": null,
+      "endDate": null,
+      "notes": null,
+      "status": "active",
+      "createdAt": "2025-12-24T06:46:57.817Z",
+      "updatedAt": "2025-12-24T06:46:57.817Z"
+    }
+  ],
+  "invoices": [
+    {
+      "id": "hCaVaRjAih5WtSjPXwyVU",
+      "userId": "H6PSnzNOCYHGU7SS5aLYI",
+      "patientId": "4zoucLyQoKlJReQCUv_qp",
+      "items": [
+        {
+          "description": "Consultation",
+          "qty": 1,
+          "unitPrice": 75
+        }
+      ],
+      "total": 75,
+      "status": "draft",
+      "issuedAt": "2025-12-24T06:46:57.826Z",
+      "dueDate": null,
+      "createdAt": "2025-12-24T06:46:57.826Z",
+      "updatedAt": "2025-12-24T06:46:57.826Z"
+    }
+  ]
+}

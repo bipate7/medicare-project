@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediCare Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: '#4F46E5',
+            secondary: '#ec4899',
+          },
+          fontFamily: {
+            sans: ['Outfit', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="bg-gray-50 text-slate-800 antialiased h-screen flex overflow-hidden">
+
+  <!-- Sidebar -->
+  <aside class="w-64 bg-white border-r border-gray-100 hidden md:flex flex-col z-20">
+    <div class="h-16 flex items-center px-6 border-b border-gray-100">
+      <div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center text-white font-bold mr-3">M</div>
+      <span class="font-bold text-xl tracking-tight text-slate-900">MediCare</span>
+    </div>
+
+    <nav class="flex-1 overflow-y-auto py-4 px-3 space-y-1">
+      <a href="#"
+        class="dash-tab nav-link group flex items-center px-3 py-2.5 text-sm font-medium rounded-lg text-slate-600 hover:bg-slate-50 hover:text-primary transition-all active"
+        data-tab="summary" data-active="true">
+        <i class="fa-solid fa-chart-pie w-6 text-center mr-2"></i>
+        Dashboard
+      </a>
+      <a href="#"
+        class="dash-tab nav-link group flex items-center px-3 py-2.5 text-sm font-medium rounded-lg text-slate-600 hover:bg-slate-50 hover:text-primary transition-all"
+        data-tab="patients">
+        <i class="fa-solid fa-users w-6 text-center mr-2"></i>
+        Patients
+      </a>
+      <a href="#"
+        class="dash-tab nav-link group flex items-center px-3 py-2.5 text-sm font-medium rounded-lg text-slate-600 hover:bg-slate-50 hover:text-primary transition-all"
+        data-tab="appointments">
+        <i class="fa-solid fa-calendar-check w-6 text-center mr-2"></i>
+        Appointments
+      </a>
+      <a href="#"
+        class="dash-tab nav-link group flex items-center px-3 py-2.5 text-sm font-medium rounded-lg text-slate-600 hover:bg-slate-50 hover:text-primary transition-all"
+        data-tab="prescriptions">
+        <i class="fa-solid fa-prescription-bottle-medical w-6 text-center mr-2"></i>
+        Prescriptions
+      </a>
+      <a href="#"
+        class="dash-tab nav-link group flex items-center px-3 py-2.5 text-sm font-medium rounded-lg text-slate-600 hover:bg-slate-50 hover:text-primary transition-all"
+        data-tab="shop">
+        <i class="fa-solid fa-store w-6 text-center mr-2"></i>
+        Pharmacy & Store
+      </a>
+      <a href="#"
+        class="dash-tab nav-link group flex items-center px-3 py-2.5 text-sm font-medium rounded-lg text-slate-600 hover:bg-slate-50 hover:text-primary transition-all"
+        data-tab="billing">
+        <i class="fa-solid fa-file-invoice-dollar w-6 text-center mr-2"></i>
+        Billing
+      </a>
+      <!-- 
+      <a href="#" class="dash-tab nav-link group flex items-center px-3 py-2.5 text-sm font-medium rounded-lg text-slate-600 hover:bg-slate-50 hover:text-primary transition-all" data-tab="emergency">
+        <i class="fa-solid fa-truck-medical w-6 text-center mr-2"></i>
+        Emergency Assist
+      </a>
+      -->
+    </nav>
+
+    <div class="p-4 border-t border-gray-100">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center text-slate-600 font-bold"
+          id="userInitial">U</div>
+        <div class="flex-1 min-w-0">
+          <p class="text-sm font-medium text-slate-900 truncate" id="userName">User</p>
+          <p class="text-xs text-slate-500 truncate" id="userEmail">user@example.com</p>
+        </div>
+      </div>
+      <button id="logoutBtn"
+        class="w-full flex items-center justify-center px-4 py-2 border border-slate-200 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-red-600 transition-colors">
+        <i class="fa-solid fa-right-from-bracket mr-2"></i> Log Out
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="flex-1 flex flex-col h-screen overflow-hidden relative">
+    <!-- Header (Mobile) -->
+    <header class="md:hidden h-16 bg-white border-b border-gray-100 flex items-center justify-between px-4 z-10">
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center text-white font-bold">M</div>
+        <span class="font-bold text-lg text-slate-900">MediCare</span>
+      </div>
+      <button class="text-slate-500 hover:text-primary">
+        <i class="fa-solid fa-bars text-xl"></i>
+      </button>
+    </header>
+
+    <!-- Content Scrollable Area -->
+    <div class="flex-1 overflow-y-auto p-4 md:p-8 relative">
+      <div
+        class="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-primary/5 via-gray-50 to-gray-50 pointer-events-none">
+      </div>
+
+      <!-- Tab: Summary (Dashboard) -->
+      <section id="tab-summary" class="space-y-6">
+        <div class="flex justify-between items-center">
+          <h2 class="text-2xl font-bold text-slate-900">Dashboard Overview</h2>
+          <div class="flex gap-2">
+            <button id="exportCsvBtn"
+              class="px-4 py-2 bg-white border border-slate-200 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50 shadow-sm transition-all hover:-translate-y-0.5">
+              <i class="fa-solid fa-download mr-2"></i> Export CSV
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="stat-card bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl">
+                <i class="fa-solid fa-users"></i>
+              </div>
+              <div>
+                <p class="text-sm font-medium text-slate-500">Total Patients</p>
+                <h3 class="text-2xl font-bold text-slate-900" id="statPatients">0</h3>
+              </div>
+            </div>
+          </div>
+          <div class="stat-card bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-xl">
+                <i class="fa-solid fa-calendar-day"></i>
+              </div>
+              <div>
+                <p class="text-sm font-medium text-slate-500">Upcoming Appts</p>
+                <h3 class="text-2xl font-bold text-slate-900" id="statAppts">0</h3>
+              </div>
+            </div>
+          </div>
+          <div class="stat-card bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-xl bg-green-50 text-green-600 flex items-center justify-center text-xl">
+                <i class="fa-solid fa-pills"></i>
+              </div>
+              <div>
+                <p class="text-sm font-medium text-slate-500">Active RX</p>
+                <h3 class="text-2xl font-bold text-slate-900" id="statRx">0</h3>
+              </div>
+            </div>
+          </div>
+          <div class="stat-card bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl">
+                <i class="fa-solid fa-receipt"></i>
+              </div>
+              <div>
+                <p class="text-sm font-medium text-slate-500">Unpaid Invoices</p>
+                <h3 class="text-2xl font-bold text-slate-900" id="statInvoices">$0.00</h3>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Charts Section -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+          <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex flex-col h-full">
+            <div class="flex justify-between items-center mb-6">
+              <h3 class="font-bold text-slate-900 text-lg">Patient Growth</h3>
+              <select
+                class="bg-slate-50 border border-slate-200 text-xs rounded-lg px-2 py-1 text-slate-600 outline-none hover:bg-slate-100 transition-colors">
+                <option>This Year</option>
+                <option>Last Year</option>
+              </select>
+            </div>
+            <div class="flex-1 relative min-h-[300px]">
+              <canvas id="patientChart"></canvas>
+            </div>
+          </div>
+
+          <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex flex-col h-full">
+            <div class="flex justify-between items-center mb-6">
+              <h3 class="font-bold text-slate-900 text-lg">Revenue Overview</h3>
+              <button class="text-primary text-sm font-medium hover:underline">View Full Report</button>
+            </div>
+            <div class="flex-1 relative min-h-[300px]">
+              <canvas id="revenueChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Activity & Notifications Section -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+          <!-- Recent Appointments Table -->
+          <div class="lg:col-span-2 bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+            <div class="flex justify-between items-center mb-6">
+              <h3 class="font-bold text-slate-900 text-lg">Recent Appointments</h3>
+              <a href="#" onclick="setActiveTab('appointments'); return false;"
+                class="text-sm text-primary font-medium hover:underline">View All</a>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="text-xs text-slate-400 uppercase border-b border-slate-100">
+                    <th class="py-3 font-semibold">Patient</th>
+                    <th class="py-3 font-semibold">Doctor</th>
+                    <th class="py-3 font-semibold">Date</th>
+                    <th class="py-3 font-semibold text-right">Status</th>
+                  </tr>
+                </thead>
+                <tbody class="text-sm">
+                  <tr class="group hover:bg-slate-50 transition-colors border-b border-slate-50 last:border-0">
+                    <td class="py-3">
+                      <div class="flex items-center gap-3">
+                        <div
+                          class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 font-bold text-xs">
+                          EW</div>
+                        <span class="font-medium text-slate-700">Emma Watson</span>
+                      </div>
+                    </td>
+                    <td class="py-3 text-slate-600">Dr. Sarah Smith</td>
+                    <td class="py-3 text-slate-500">Oct 24, 09:00 AM</td>
+                    <td class="py-3 text-right"><span
+                        class="px-2 py-1 bg-emerald-100 text-emerald-600 rounded-full text-xs font-bold">Confirmed</span>
+                    </td>
+                  </tr>
+                  <tr class="group hover:bg-slate-50 transition-colors border-b border-slate-50 last:border-0">
+                    <td class="py-3">
+                      <div class="flex items-center gap-3">
+                        <div
+                          class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 font-bold text-xs">
+                          JD</div>
+                        <span class="font-medium text-slate-700">James Doe</span>
+                      </div>
+                    </td>
+                    <td class="py-3 text-slate-600">Dr. Mark Lee</td>
+                    <td class="py-3 text-slate-500">Oct 24, 10:30 AM</td>
+                    <td class="py-3 text-right"><span
+                        class="px-2 py-1 bg-amber-100 text-amber-600 rounded-full text-xs font-bold">Pending</span></td>
+                  </tr>
+                  <tr class="group hover:bg-slate-50 transition-colors last:border-0">
+                    <td class="py-3">
+                      <div class="flex items-center gap-3">
+                        <div
+                          class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 font-bold text-xs">
+                          LR</div>
+                        <span class="font-medium text-slate-700">Linda Ray</span>
+                      </div>
+                    </td>
+                    <td class="py-3 text-slate-600">Dr. Emily Chen</td>
+                    <td class="py-3 text-slate-500">Oct 24, 11:15 AM</td>
+                    <td class="py-3 text-right"><span
+                        class="px-2 py-1 bg-emerald-100 text-emerald-600 rounded-full text-xs font-bold">Confirmed</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Notifications Panel -->
+          <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 h-full flex flex-col">
+            <h3 class="font-bold text-slate-900 text-lg mb-6">Notifications</h3>
+            <div class="space-y-4 flex-1 overflow-y-auto pr-2 max-h-[300px]">
+              <div class="flex gap-3 items-start p-3 rounded-lg hover:bg-slate-50 transition-colors cursor-pointer">
+                <div
+                  class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 flex-shrink-0 mt-0.5">
+                  <i class="fas fa-calendar-plus text-xs"></i>
+                </div>
+                <div>
+                  <p class="text-sm text-slate-800 font-medium">New Appt Request</p>
+                  <p class="text-xs text-slate-500 mt-0.5">Emma Watson requested a visit.</p>
+                  <p class="text-[10px] text-slate-400 mt-1">2 mins ago</p>
+                </div>
+              </div>
+              <div class="flex gap-3 items-start p-3 rounded-lg hover:bg-slate-50 transition-colors cursor-pointer">
+                <div
+                  class="w-8 h-8 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600 flex-shrink-0 mt-0.5">
+                  <i class="fas fa-file-invoice-dollar text-xs"></i>
+                </div>
+                <div>
+                  <p class="text-sm text-slate-800 font-medium">Payment Received</p>
+                  <p class="text-xs text-slate-500 mt-0.5">Invoice #1024 paid ($150.00)</p>
+                  <p class="text-[10px] text-slate-400 mt-1">1 hour ago</p>
+                </div>
+              </div>
+              <div class="flex gap-3 items-start p-3 rounded-lg hover:bg-slate-50 transition-colors cursor-pointer">
+                <div
+                  class="w-8 h-8 rounded-full bg-amber-100 flex items-center justify-center text-amber-600 flex-shrink-0 mt-0.5">
+                  <i class="fas fa-triangle-exclamation text-xs"></i>
+                </div>
+                <div>
+                  <p class="text-sm text-slate-800 font-medium">Low Stock Alert</p>
+                  <p class="text-xs text-slate-500 mt-0.5">Paracetamol is below threshold.</p>
+                  <p class="text-[10px] text-slate-400 mt-1">3 hours ago</p>
+                </div>
+              </div>
+            </div>
+            <div class="pt-4 mt-auto border-t border-slate-100">
+              <button
+                class="w-full py-2 bg-slate-50 text-slate-600 text-sm font-medium rounded-lg hover:bg-purple-50 hover:text-purple-600 transition-colors">View
+                All Analysis</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab: Patients -->
+      <section id="tab-patients" class="hidden space-y-6">
+        <div class="flex flex-col md:flex-row justify-between md:items-center gap-4">
+          <h2 class="text-2xl font-bold text-slate-900">Patients</h2>
+          <div class="flex gap-2 w-full md:w-auto">
+            <div class="relative flex-1 md:w-64">
+              <i class="fa-solid fa-search absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+              <input type="text" id="patientSearch" placeholder="Search patients..."
+                class="w-full pl-9 pr-4 py-2 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary">
+            </div>
+            <button id="addPatientBtn"
+              class="flex-shrink-0 px-4 py-2 bg-primary text-white rounded-lg text-sm font-medium hover:bg-primary-dark shadow-lg shadow-primary/30 transition-all hover:-translate-y-0.5">
+              <i class="fa-solid fa-plus mr-1"></i> Add Patient
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-white border border-slate-100 rounded-2xl shadow-sm overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left custom-table">
+              <thead>
+                <tr>
+                  <th class="px-6 py-4">Name</th>
+                  <th class="px-6 py-4">Phone</th>
+                  <th class="px-6 py-4">Email</th>
+                  <th class="px-6 py-4 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="patientsTbody" class="divide-y divide-slate-100">
+                <!-- Data injected by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab: Appointments -->
+      <section id="tab-appointments" class="hidden space-y-6">
+        <div class="flex flex-col md:flex-row justify-between md:items-center gap-4">
+          <h2 class="text-2xl font-bold text-slate-900">Appointments</h2>
+          <div class="flex gap-2 w-full md:w-auto">
+            <select id="apptStatusFilter"
+              class="px-3 py-2 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-primary/20">
+              <option value="all">All Status</option>
+              <option value="scheduled">Scheduled</option>
+              <option value="completed">Completed</option>
+              <option value="canceled">Canceled</option>
+            </select>
+            <button id="addApptBtn"
+              class="flex-shrink-0 px-4 py-2 bg-primary text-white rounded-lg text-sm font-medium hover:bg-primary-dark shadow-lg shadow-primary/30 transition-all hover:-translate-y-0.5">
+              <i class="fa-solid fa-plus mr-1"></i> New Appt
+            </button>
+          </div>
+        </div>
+        <div class="bg-white border border-slate-100 rounded-2xl shadow-sm overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left custom-table">
+              <thead>
+                <tr>
+                  <th class="px-6 py-4">Patient</th>
+                  <th class="px-6 py-4">Date & Time</th>
+                  <th class="px-6 py-4">Details</th>
+                  <th class="px-6 py-4 text-right">Status / Actions</th>
+                </tr>
+              </thead>
+              <tbody id="apptsTbody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab: Prescriptions -->
+      <section id="tab-prescriptions" class="hidden space-y-6">
+        <div class="flex flex-col md:flex-row justify-between md:items-center gap-4">
+          <h2 class="text-2xl font-bold text-slate-900">Prescriptions</h2>
+          <div class="flex gap-2 w-full md:w-auto">
+            <select id="rxStatusFilter"
+              class="px-3 py-2 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-primary/20">
+              <option value="all">All Status</option>
+              <option value="active">Active</option>
+              <option value="paused">Paused</option>
+              <option value="stopped">Stopped</option>
+            </select>
+            <button id="addRxBtn"
+              class="flex-shrink-0 px-4 py-2 bg-primary text-white rounded-lg text-sm font-medium hover:bg-primary-dark shadow-lg shadow-primary/30 transition-all hover:-translate-y-0.5">
+              <i class="fa-solid fa-plus mr-1"></i> New RX
+            </button>
+          </div>
+        </div>
+        <div class="bg-white border border-slate-100 rounded-2xl shadow-sm overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left custom-table">
+              <thead>
+                <tr>
+                  <th class="px-6 py-4">Patient</th>
+                  <th class="px-6 py-4">Medication</th>
+                  <th class="px-6 py-4">Dosage</th>
+                  <th class="px-6 py-4">Freq</th>
+                  <th class="px-6 py-4">Status</th>
+                  <th class="px-6 py-4 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="rxTbody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab: Billing -->
+      <section id="tab-billing" class="hidden space-y-6">
+        <div class="flex flex-col md:flex-row justify-between md:items-center gap-4">
+          <h2 class="text-2xl font-bold text-slate-900">Invoices</h2>
+          <div class="flex gap-2 w-full md:w-auto">
+            <select id="invoiceStatusFilter"
+              class="px-3 py-2 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-primary/20">
+              <option value="all">All Status</option>
+              <option value="draft">Draft</option>
+              <option value="sent">Sent</option>
+              <option value="paid">Paid</option>
+              <option value="void">Void</option>
+            </select>
+            <button id="addInvoiceBtn"
+              class="flex-shrink-0 px-4 py-2 bg-primary text-white rounded-lg text-sm font-medium hover:bg-primary-dark shadow-lg shadow-primary/30 transition-all hover:-translate-y-0.5">
+              <i class="fa-solid fa-plus mr-1"></i> Create Invoice
+            </button>
+          </div>
+        </div>
+        <div class="bg-white border border-slate-100 rounded-2xl shadow-sm overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left custom-table">
+              <thead>
+                <tr>
+                  <th class="px-6 py-4">Patient</th>
+                  <th class="px-6 py-4">Total</th>
+                  <th class="px-6 py-4">Status</th>
+                  <th class="px-6 py-4">Due Date</th>
+                  <th class="px-6 py-4 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="invoicesTbody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab: Shop (NexShop Pharmacy) -->
+      <section id="tab-shop" class="hidden space-y-6">
+        <!-- Header & Search -->
+        <div class="flex flex-col gap-6">
+          <div class="flex justify-between items-center">
+            <div>
+              <h2 class="text-2xl font-bold text-slate-900">MediCare Pharmacy</h2>
+              <p class="text-sm text-slate-500" id="shopGreeting">Welcome back!</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <button id="shopOrdersBtn"
+                class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-primary transition-all">
+                <i class="fa-solid fa-box-open"></i> <span class="hidden md:inline">My Orders</span>
+              </button>
+              <button id="shopCartBtn" class="relative p-2 text-slate-600 hover:text-primary transition-colors">
+                <i class="fa-solid fa-shopping-cart text-xl"></i>
+                <span id="cartCount"
+                  class="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full hidden">0</span>
+              </button>
+              <button class="p-2 text-slate-600 hover:text-primary transition-colors">
+                <i class="fa-solid fa-heart text-xl"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Advanced Search -->
+          <div class="relative group z-30">
+            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+              <i class="fa-solid fa-search text-slate-400 group-focus-within:text-primary transition-colors"></i>
+            </div>
+            <input type="text" id="shopSearch"
+              class="w-full pl-11 pr-4 py-3 rounded-xl border border-slate-200 shadow-sm focus:border-primary focus:ring-4 focus:ring-primary/10 outline-none transition-all text-sm"
+              placeholder="Search medicines, equipment, or brands..." autocomplete="off">
+
+            <!-- Live Search Results Dropdown -->
+            <div id="shopSearchResults"
+              class="absolute top-full left-0 right-0 mt-2 bg-white rounded-xl shadow-xl border border-slate-100 hidden overflow-hidden transition-all">
+              <!-- Injected via JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Shop Content Container -->
+        <div id="shopContent" class="space-y-8 pb-10">
+          <!-- Loaded via JS: Hero, Categories, Recommendations, Products -->
+          <div class="flex justify-center py-20">
+            <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Shop Modals -->
+  <!-- Product Details Modal -->
+  <div id="productModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div
+      class="bg-white rounded-2xl shadow-2xl w-full max-w-4xl overflow-hidden animate-fade-in h-[90vh] flex flex-col md:flex-row">
+      <button onclick="closeModals()"
+        class="absolute top-4 right-4 z-10 bg-white/50 backdrop-blur rounded-full p-2 text-slate-500 hover:text-slate-900"><i
+          class="fa-solid fa-xmark text-xl"></i></button>
+      <div id="productModalContent" class="flex flex-col md:flex-row w-full h-full">
+        <!-- Injected via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Drawer (as Modal for simplicity or custom implementation in JS) -->
+  <div id="cartModal" class="fixed inset-0 z-50 hidden justify-end">
+    <div class="absolute inset-0 bg-slate-900/50 backdrop-blur-sm transition-opacity" onclick="closeModals()"></div>
+    <div class="relative bg-white w-full max-w-md h-full shadow-2xl animate-slide-left p-6 flex flex-col">
+      <div class="flex justify-between items-center mb-6 border-b border-gray-100 pb-4">
+        <h3 class="text-xl font-bold text-slate-900">Your Cart</h3>
+        <button onclick="closeModals()" class="text-slate-400 hover:text-slate-600"><i
+            class="fa-solid fa-xmark text-xl"></i></button>
+      </div>
+      <div id="cartItems" class="flex-1 overflow-y-auto space-y-4">
+        <!-- Items -->
+      </div>
+      <div class="border-t border-gray-100 pt-4 mt-4 space-y-4">
+        <div class="flex justify-between font-bold text-lg text-slate-900">
+          <span>Total</span>
+          <span id="cartTotal">$0.00</span>
+        </div>
+        <button id="checkoutBtn"
+          class="w-full bg-primary text-white py-3 rounded-xl font-bold hover:bg-primary-dark shadow-lg shadow-primary/30 transition-all hover:-translate-y-0.5">
+          Proceed to Checkout
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Order History / Tracking Modal -->
+  <div id="ordersModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div
+      class="bg-white rounded-2xl shadow-2xl w-full max-w-4xl overflow-hidden animate-fade-in h-[85vh] flex flex-col">
+      <div class="px-6 py-4 border-b border-gray-100 flex justify-between items-center bg-gray-50">
+        <h3 class="text-lg font-bold text-slate-900">My Orders</h3>
+        <button onclick="closeModals()" class="text-slate-400 hover:text-slate-600"><i
+            class="fa-solid fa-xmark text-xl"></i></button>
+      </div>
+      <div class="flex-1 overflow-hidden flex flex-col md:flex-row">
+        <!-- Order List -->
+        <div class="w-full md:w-1/3 border-r border-gray-100 overflow-y-auto bg-slate-50" id="orderList">
+          <!-- Injected via JS -->
+        </div>
+        <!-- Order Details -->
+        <div class="w-full md:w-2/3 p-6 overflow-y-auto" id="orderDetails">
+          <div class="h-full flex flex-col items-center justify-center text-slate-400">
+            <i class="fa-solid fa-box-open text-4xl mb-4 opacity-20"></i>
+            <p>Select an order to view details</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modals -->
+  <div id="modalBackdrop" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-40 hidden transition-opacity"></div>
+
+  <!-- Patient Modal -->
+  <div id="patientModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden animate-fade-in">
+      <div class="px-6 py-4 border-b border-gray-100 flex justify-between items-center bg-gray-50">
+        <h3 class="text-lg font-bold text-slate-900" id="patientModalTitle">Add Patient</h3>
+        <button onclick="closeModals()" class="text-slate-400 hover:text-slate-600"><i
+            class="fa-solid fa-xmark text-xl"></i></button>
+      </div>
+      <div class="p-6 max-h-[80vh] overflow-y-auto">
+        <input type="hidden" id="pId">
+        <div class="grid grid-cols-2 gap-4">
+          <div class="col-span-2">
+            <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Full Name</label>
+            <input type="text" id="pName"
+              class="w-full px-3 py-2 rounded-lg border border-slate-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Phone</label>
+            <input type="tel" id="pPhone"
+              class="w-full px-3 py-2 rounded-lg border border-slate-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Email</label>
+            <input type="email" id="pEmail"
+              class="w-full px-3 py-2 rounded-lg border border-slate-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Date of
+              Birth</label>
+            <input type="date" id="pDob"
+              class="w-full px-3 py-2 rounded-lg border border-slate-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Gender</label>
+            <select id="pGender"
+              class="w-full px-3 py-2 rounded-lg border border-slate-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all">
+              <option value="">Select</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="col-span-2">
+            <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Address</label>
+            <textarea id="pAddress" rows="2"
+              class="w-full px-3 py-2 rounded-lg border border-slate-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all"></textarea>
+          </div>
+          <div class="col-span-2">
+            <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Medical
+              History</label>
+            <textarea id="pHistory" rows="3"
+              class="w-full px-3 py-2 rounded-lg border border-slate-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all"></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="px-6 py-4 bg-gray-50 border-t border-gray-100 flex justify-end gap-3">
+        <button onclick="closeModals()"
+          class="px-4 py-2 rounded-lg text-slate-600 font-medium hover:bg-slate-200 transition-colors">Cancel</button>
+        <button id="savePatientBtn"
+          class="px-4 py-2 rounded-lg bg-primary text-white font-medium hover:bg-primary-dark shadow-lg shadow-primary/30 transition-all">Save
+          Patient</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Appointment Modal -->
+  <div id="apptModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden animate-fade-in">
+      <div class="px-6 py-4 border-b border-gray-100 flex justify-between items-center bg-gray-50">
+        <h3 class="text-lg font-bold text-slate-900" id="apptModalTitle">New Appointment</h3>
+        <button onclick="closeModals()" class="text-slate-400 hover:text-slate-600"><i
+            class="fa-solid fa-xmark text-xl"></i></button>
+      </div>
+      <div class="p-6">
+        <input type="hidden" id="aId">
+        <div class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Patient</label>
+            <select id="aPatient"
+              class="w-full px-3 py-2 rounded-lg border border-slate-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Date & Time</label>
+            <input type="datetime-local" id="aDateTime"
+              class="w-full px-3 py-2 rounded-lg border border-slate-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Title /
+              Reason</label>
+            <input type="text" id="aTitle"
+              class="w-full px-3 py-2 rounded-lg border border-slate-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Notes</label>
+            <textarea id="aNotes" rows="3"
+              class="w-full px-3 py-2 rounded-lg border border-slate-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all"></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="px-6 py-4 bg-gray-50 border-t border-gray-100 flex justify-end gap-3">
+        <button onclick="closeModals()"
+          class="px-4 py-2 rounded-lg text-slate-600 font-medium hover:bg-slate-200 transition-colors">Cancel</button>
+        <button id="saveApptBtn"
+          class="px-4 py-2 rounded-lg bg-primary text-white font-medium hover:bg-primary-dark shadow-lg shadow-primary/30 transition-all">Save
+          Appointment</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Prescription Modal -->
+  <div id="rxModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden animate-fade-in">
+      <div class="px-6 py-4 border-b border-gray-100 flex justify-between items-center bg-gray-50">
+        <h3 class="text-lg font-bold text-slate-900" id="rxModalTitle">New Prescription</h3>
+        <button onclick="closeModals()" class="text-slate-400 hover:text-slate-600"><i
+            class="fa-solid fa-xmark text-xl"></i></button>
+      </div>
+      <div class="p-6">
+        <input type="hidden" id="rxId">
+        <div class="grid grid-cols-2 gap-4">
+          <div class="col-span-2">
+            <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Patient</label>
+            <select id="rxPatient"
+              class="w-full px-3 py-2 rounded-lg border border-slate-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all"></select>
+          </div>
+          <div class="col-span-2">
+            <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Medication</label>
+            <input type="text" id="rxMedication"
+              class="w-full px-3 py-2 rounded-lg border border-slate-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Dosage</label>
+            <input type="text" id="rxDosage" placeholder="e.g. 500mg"
+              class="w-full px-3 py-2 rounded-lg border border-slate-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Frequency</label>
+            <input type="text" id="rxFrequency" placeholder="e.g. Twice daily"
+              class="w-full px-3 py-2 rounded-lg border border-slate-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Duration</label>
+            <input type="text" id="rxDuration" placeholder="e.g. 7 days"
+              class="w-full px-3 py-2 rounded-lg border border-slate-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Status</label>
+            <select id="rxStatus"
+              class="w-full px-3 py-2 rounded-lg border border-slate-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all">
+              <option value="active">Active</option>
+              <option value="completed">Completed</option>
+            </select>
+          </div>
+          <div class="col-span-2">
+            <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Notes</label>
+            <textarea id="rxNotes" rows="2"
+              class="w-full px-3 py-2 rounded-lg border border-slate-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all"></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="px-6 py-4 bg-gray-50 border-t border-gray-100 flex justify-end gap-3">
+        <button onclick="closeModals()"
+          class="px-4 py-2 rounded-lg text-slate-600 font-medium hover:bg-slate-200 transition-colors">Cancel</button>
+        <button id="saveRxBtn"
+          class="px-4 py-2 rounded-lg bg-primary text-white font-medium hover:bg-primary-dark shadow-lg shadow-primary/30 transition-all">Save
+          Prescription</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Invoice Modal -->
+  <div id="invoiceModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl overflow-hidden animate-fade-in">
+      <div class="px-6 py-4 border-b border-gray-100 flex justify-between items-center bg-gray-50">
+        <h3 class="text-lg font-bold text-slate-900" id="invoiceModalTitle">Create Invoice</h3>
+        <button onclick="closeModals()" class="text-slate-400 hover:text-slate-600"><i
+            class="fa-solid fa-xmark text-xl"></i></button>
+      </div>
+      <div class="p-6 max-h-[80vh] overflow-y-auto">
+        <input type="hidden" id="invId">
+        <div class="grid grid-cols-2 gap-4 mb-6">
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Patient</label>
+            <select id="invPatient"
+              class="w-full px-3 py-2 rounded-lg border border-slate-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Due Date</label>
+            <input type="date" id="invDue"
+              class="w-full px-3 py-2 rounded-lg border border-slate-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all">
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <div class="flex justify-between items-center mb-2">
+            <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider">Line Items</label>
+            <button id="addInvItemBtn" class="text-xs font-semibold text-primary hover:text-primary-dark">
+              <i class="fa-solid fa-plus mr-1"></i> Add Item
+            </button>
+          </div>
+          <div class="bg-gray-50 rounded-xl p-4 border border-gray-100">
+            <div id="invItemsContainer" class="space-y-3">
+              <!-- Items injected here -->
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="px-6 py-4 bg-gray-50 border-t border-gray-100 flex justify-end gap-3">
+        <button onclick="closeModals()"
+          class="px-4 py-2 rounded-lg text-slate-600 font-medium hover:bg-slate-200 transition-colors">Cancel</button>
+        <button id="saveInvoiceBtn"
+          class="px-4 py-2 rounded-lg bg-primary text-white font-medium hover:bg-primary-dark shadow-lg shadow-primary/30 transition-all">Save
+          Invoice</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer"></div>
+
+  <!-- Scripts -->
+  <script type="module" src="assets/js/dashboard.js"></script>
+  <script type="module" src="assets/js/shop.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About Us - MediCare</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: { primary: '#4F46E5', secondary: '#ec4899' },
+                    fontFamily: { sans: ['Outfit', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-gray-50 text-slate-800 antialiased selection:bg-primary selection:text-white">
+
+    <!-- Navbar (Include via JS or copy for now - using copy for simplicity in static file) -->
+    <nav class="fixed w-full z-10 glass-panel bg-white/80 backdrop-blur-md border-b border-gray-100 transition-all duration-300"
+        id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <a href="index.html" class="flex items-center gap-2 group">
+                    <div
+                        class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center text-white font-bold group-hover:scale-110 transition-transform">
+                        M</div>
+                    <span class="font-bold text-xl tracking-tight text-slate-900">MediCare</span>
+                </a>
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="index.html#features"
+                        class="text-sm font-medium text-slate-600 hover:text-primary transition-colors">Features</a>
+                    <a href="about.html" class="text-sm font-medium text-primary transition-colors">About</a>
+                    <a href="services.html"
+                        class="text-sm font-medium text-slate-600 hover:text-primary transition-colors">Services</a>
+                    <a href="contact.html"
+                        class="text-sm font-medium text-slate-600 hover:text-primary transition-colors">Contact</a>
+                </div>
+                <div class="hidden md:flex gap-4">
+                    <a href="login.html"
+                        class="px-5 py-2.5 rounded-full text-sm font-medium text-slate-600 hover:text-primary transition-colors">Log
+                        In</a>
+                    <a href="register.html"
+                        class="px-5 py-2.5 rounded-full text-sm font-medium bg-primary text-white hover:bg-primary-dark shadow-lg shadow-primary/30 transition-all hover:-translate-y-0.5">Get
+                        Started</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="pt-40 pb-20 text-center relative overflow-hidden">
+        <div class="absolute inset-0 pattern-grid opacity-[0.03]"></div>
+        <div class="max-w-4xl mx-auto px-4 relative z-10">
+            <h1 class="text-5xl font-bold text-slate-900 mb-6 animate-on-scroll">We are reimagining <span
+                    class="text-primary">healthcare.</span></h1>
+            <p class="text-xl text-slate-600 animate-on-scroll delay-100">Our mission is to simplify clinic management
+                so doctors can focus on saving lives.</p>
+        </div>
+    </header>
+
+    <!-- Mission -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div class="order-2 md:order-1 animate-on-scroll">
+                    <img src="https://images.unsplash.com/photo-1551076805-e1869033e561?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
+                        alt="Team meeting" class="rounded-2xl shadow-xl w-full">
+                </div>
+                <div class="order-1 md:order-2 animate-on-scroll delay-100">
+                    <h2 class="text-3xl font-bold text-slate-900 mb-6">Driven by Empathy & Innovation</h2>
+                    <p class="text-lg text-slate-600 mb-4">Founded in 2026, MediCare started with a simple question:
+                        "Why is healthcare software so hard to use?"</p>
+                    <p class="text-lg text-slate-600">We believe that technology should be an invisible hand that
+                        supports medical professionals, not a barrier. Our team of doctors, designers, and engineers
+                        work together to build tools that are as human as they are powerful.</p>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Core Values -->
+    <section class="py-20 bg-slate-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 animate-on-scroll">
+                <h2 class="text-primary-400 font-semibold tracking-wide uppercase text-sm mb-3">Our Culture</h2>
+                <h3 class="text-3xl md:text-4xl font-bold mb-4">Values that drive us</h3>
+            </div>
+
+            <div class="grid md:grid-cols-4 gap-8">
+                <div
+                    class="p-6 bg-slate-800 rounded-2xl border border-slate-700 hover:border-primary transition-all group animate-on-scroll">
+                    <div
+                        class="w-12 h-12 bg-primary/20 rounded-xl flex items-center justify-center text-primary mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-2">Compassion First</h4>
+                    <p class="text-slate-400 text-sm">We build with empathy for both patients and providers.</p>
+                </div>
+
+                <div
+                    class="p-6 bg-slate-800 rounded-2xl border border-slate-700 hover:border-primary transition-all group animate-on-scroll delay-100">
+                    <div
+                        class="w-12 h-12 bg-secondary/20 rounded-xl flex items-center justify-center text-secondary mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-2">Relentless Innovation</h4>
+                    <p class="text-slate-400 text-sm">We challenge the status quo to solve hard problems.</p>
+                </div>
+
+                <div
+                    class="p-6 bg-slate-800 rounded-2xl border border-slate-700 hover:border-primary transition-all group animate-on-scroll delay-200">
+                    <div
+                        class="w-12 h-12 bg-blue-500/20 rounded-xl flex items-center justify-center text-blue-400 mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-2">Uncompromising Integrity</h4>
+                    <p class="text-slate-400 text-sm">We hold ourselves to the highest ethical & security standards.</p>
+                </div>
+
+                <div
+                    class="p-6 bg-slate-800 rounded-2xl border border-slate-700 hover:border-primary transition-all group animate-on-scroll delay-300">
+                    <div
+                        class="w-12 h-12 bg-green-500/20 rounded-xl flex items-center justify-center text-green-400 mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-2">Pursuit of Excellence</h4>
+                    <p class="text-slate-400 text-sm">Good enough is never enough when lives are at stake.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div class="animate-on-scroll">
+                    <div class="text-4xl font-bold text-primary mb-2">5+</div>
+                    <div class="text-slate-600">Years Experience</div>
+                </div>
+                <div class="animate-on-scroll delay-100">
+                    <div class="text-4xl font-bold text-primary mb-2">500+</div>
+                    <div class="text-slate-600">Clinics Empowered</div>
+                </div>
+                <div class="animate-on-scroll delay-200">
+                    <div class="text-4xl font-bold text-primary mb-2">1M+</div>
+                    <div class="text-slate-600">Patient Records</div>
+                </div>
+                <div class="animate-on-scroll delay-300">
+                    <div class="text-4xl font-bold text-primary mb-2">24/7</div>
+                    <div class="text-slate-600">Support Availability</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold text-slate-900 mb-16 animate-on-scroll">Meet the Leadership</h2>
+            <div class="grid md:grid-cols-3 gap-12">
+                <div class="group animate-on-scroll">
+                    <div class="w-48 h-48 mx-auto bg-gray-200 rounded-full mb-6 overflow-hidden relative">
+                        <img src="https://i.pravatar.cc/300?img=68"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900">Dr. Emily Carter</h3>
+                    <p class="text-primary font-medium">CEO & Co-Founder</p>
+                    <p class="text-slate-500 mt-2 text-sm">Former Surgeon turned entrepreneur.</p>
+                </div>
+                <div class="group animate-on-scroll delay-100">
+                    <div class="w-48 h-48 mx-auto bg-gray-200 rounded-full mb-6 overflow-hidden relative">
+                        <img src="https://i.pravatar.cc/300?img=53"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900">James Chen</h3>
+                    <p class="text-primary font-medium">CTO</p>
+                    <p class="text-slate-500 mt-2 text-sm">Ex-Google Engineer.</p>
+                </div>
+                <div class="group animate-on-scroll delay-200">
+                    <div class="w-48 h-48 mx-auto bg-gray-200 rounded-full mb-6 overflow-hidden relative">
+                        <img src="https://i.pravatar.cc/300?img=47"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900">Sarah O'Connor</h3>
+                    <p class="text-primary font-medium">Head of Design</p>
+                    <p class="text-slate-500 mt-2 text-sm">Award-winning UX Designer.</p>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Join CTA -->
+    <section class="py-24 bg-white relative overflow-hidden">
+        <div class="absolute inset-0 bg-gray-50 skew-y-3 origin-bottom-right transform translate-y-20 -z-10"></div>
+        <div class="max-w-5xl mx-auto px-4 text-center">
+            <h2 class="text-3xl md:text-5xl font-bold text-slate-900 mb-6 animate-on-scroll">Build the future of
+                healthcare with us.</h2>
+            <p class="text-xl text-slate-600 mb-10 max-w-2xl mx-auto animate-on-scroll">We're always looking for
+                talented individuals who are passionate about making a difference.</p>
+            <div class="flex justify-center gap-4 animate-on-scroll">
+                <a href="#"
+                    class="px-8 py-4 rounded-full bg-primary text-white font-bold hover:bg-primary-dark transition-all shadow-lg hover:-translate-y-1">View
+                    Open Positions</a>
+                <a href="contact.html"
+                    class="px-8 py-4 rounded-full bg-white text-slate-700 font-bold border border-gray-200 hover:bg-gray-50 transition-all">Contact
+                    Us</a>
+            </div>
+        </div>
+    </section>
+
+    <script type="module" src="assets/js/landing.js"></script>
+</body>
+
+</html>

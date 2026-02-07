@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediCare - Advanced Healthcare Solutions</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: '#4F46E5',
+            secondary: '#ec4899',
+          },
+          fontFamily: {
+            sans: ['Outfit', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="bg-gray-50 text-slate-800 antialiased selection:bg-primary selection:text-white">
+
+  <!-- Navbar -->
+  <nav
+    class="fixed w-full z-10 glass-panel bg-white/80 backdrop-blur-md border-b border-gray-100 transition-all duration-300"
+    id="navbar">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between h-16 items-center">
+        <a href="#" class="flex items-center gap-2 group">
+          <div
+            class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center text-white font-bold group-hover:scale-110 transition-transform">
+            M</div>
+          <span class="font-bold text-xl tracking-tight text-slate-900">MediCare</span>
+        </a>
+
+        <!-- Desktop Menu -->
+        <div class="hidden md:flex items-center gap-8">
+          <a href="#features"
+            class="text-sm font-medium text-slate-600 hover:text-primary transition-colors">Features</a>
+          <a href="#testimonials"
+            class="text-sm font-medium text-slate-600 hover:text-primary transition-colors">Testimonials</a>
+          <a href="#pricing" class="text-sm font-medium text-slate-600 hover:text-primary transition-colors">Pricing</a>
+          <a href="#faq" class="text-sm font-medium text-slate-600 hover:text-primary transition-colors">FAQ</a>
+        </div>
+
+        <div class="hidden md:flex gap-4">
+          <a href="login.html"
+            class="px-5 py-2.5 rounded-full text-sm font-medium text-slate-600 hover:text-primary transition-colors">Log
+            In</a>
+          <a href="register.html"
+            class="px-5 py-2.5 rounded-full text-sm font-medium bg-primary text-white hover:bg-primary-dark shadow-lg shadow-primary/30 transition-all hover:-translate-y-0.5">Get
+            Started</a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <div class="md:hidden flex items-center">
+          <button id="mobileMenuBtn" class="text-slate-600 hover:text-primary focus:outline-none p-2">
+            <i class="fas fa-bars text-xl"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Menu Dropdown -->
+    <div id="mobileMenu"
+      class="hidden md:hidden bg-white border-t border-gray-100 absolute w-full left-0 shadow-xl animate-slide-in-top">
+      <div class="px-4 pt-2 pb-6 space-y-2">
+        <a href="#features"
+          class="block px-3 py-3 rounded-lg text-base font-medium text-slate-700 hover:bg-gray-50 hover:text-primary">Features</a>
+        <a href="#testimonials"
+          class="block px-3 py-3 rounded-lg text-base font-medium text-slate-700 hover:bg-gray-50 hover:text-primary">Testimonials</a>
+        <a href="#pricing"
+          class="block px-3 py-3 rounded-lg text-base font-medium text-slate-700 hover:bg-gray-50 hover:text-primary">Pricing</a>
+        <a href="#faq"
+          class="block px-3 py-3 rounded-lg text-base font-medium text-slate-700 hover:bg-gray-50 hover:text-primary">FAQ</a>
+        <div class="pt-4 flex flex-col gap-3">
+          <a href="login.html"
+            class="block w-full text-center px-5 py-3 rounded-lg text-base font-medium border border-gray-200 text-slate-700 hover:bg-gray-50">Log
+            In</a>
+          <a href="register.html"
+            class="block w-full text-center px-5 py-3 rounded-lg text-base font-medium bg-primary text-white hover:bg-primary-dark shadow-lg shadow-primary/30">Get
+            Started</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden relative hero-bg-animate">
+    <div class="absolute inset-0 -z-10">
+      <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 rounded-full bg-primary/10 blur-3xl"></div>
+      <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-secondary/10 blur-3xl"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h1 class="text-5xl md:text-7xl font-bold tracking-tight text-slate-900 mb-6 animate-fade-in">
+        Healthcare Management, <br />
+        <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">Reimagined.</span>
+      </h1>
+      <p class="text-xl text-slate-600 mb-10 max-w-2xl mx-auto animate-fade-in animate-delay-100">
+        Streamline your clinic's operations with our all-in-one platform. Manage patients, appointments, billing, and
+        analytics with ease.
+      </p>
+
+      <div class="flex justify-center gap-4 animate-fade-in animate-delay-200">
+        <a href="register.html"
+          class="px-8 py-4 rounded-full bg-slate-900 text-white font-semibold hover:bg-slate-800 transition-all shadow-xl hover:shadow-2xl hover:-translate-y-1">
+          Start Free Trial
+        </a>
+        <a href="#features"
+          class="px-8 py-4 rounded-full bg-white text-slate-700 font-semibold border border-gray-200 hover:border-gray-300 hover:bg-gray-50 transition-all">
+          Learn More
+        </a>
+      </div>
+
+      <!-- Dashboard Preview -->
+      <div class="mt-20 relative animate-fade-in animate-delay-300 mx-auto max-w-5xl">
+        <div class="absolute inset-0 bg-primary blur-[100px] opacity-20 transform rotate-180"></div>
+        <img src="https://ui.shadcn.com/examples/dashboard-light.png" alt="Dashboard Preview"
+          class="relative rounded-xl shadow-2xl border border-gray-200/50 w-full object-cover opacity-90 hover:opacity-100 transition-opacity duration-700">
+        <!-- Placeholder image logic -->
+        <div
+          class="absolute inset-0 flex items-center justify-center bg-black/5 opacity-0 hover:opacity-100 transition-opacity rounded-xl">
+          <span class="bg-white/90 backdrop-blur px-4 py-2 rounded-full font-medium shadow-sm">Interactive Demo</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Features Grid -->
+  <section id="features" class="py-24 bg-white relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Stats Section -->
+      <div id="stats"
+        class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-20 p-8 rounded-3xl bg-slate-900 text-white animate-on-scroll">
+        <div class="text-center">
+          <div class="text-4xl font-bold stat-number text-primary-400" data-count="150">0</div>
+          <div class="text-sm text-slate-400 mt-1">Healthcare Providers</div>
+        </div>
+        <div class="text-center">
+          <div class="text-4xl font-bold stat-number text-pink-400" data-count="5000">0</div>
+          <div class="text-sm text-slate-400 mt-1">Patients Managed</div>
+        </div>
+        <div class="text-center">
+          <div class="text-4xl font-bold stat-number text-blue-400" data-count="99">0</div>
+          <div class="text-sm text-slate-400 mt-1">% Satisfaction Rate</div>
+        </div>
+        <div class="text-center">
+          <div class="text-4xl font-bold stat-number text-purple-400" data-count="24">0</div>
+          <div class="text-sm text-slate-400 mt-1">Support Hours</div>
+        </div>
+      </div>
+
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <h2 class="text-primary font-semibold tracking-wide uppercase text-sm mb-3">Powerful Features</h2>
+        <h3 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Everything you need to run your clinic.</h3>
+        <p class="text-lg text-slate-600">Built for modern healthcare providers who demand efficiency and elegance.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <!-- Feature 1 -->
+        <div
+          class="p-8 rounded-2xl bg-gray-50 border border-gray-100 hover:border-primary/20 transition-all hover:shadow-lg group">
+          <div
+            class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center text-blue-600 mb-6 group-hover:scale-110 transition-transform">
+            <i class="fas fa-user-injured text-xl"></i>
+          </div>
+          <h4 class="text-xl font-bold text-slate-900 mb-3">Patient Management</h4>
+          <p class="text-slate-600">Keep detailed records of patient history, contact info, and visits in one secure
+            place.</p>
+        </div>
+
+        <!-- Feature 2 -->
+        <div
+          class="p-8 rounded-2xl bg-gray-50 border border-gray-100 hover:border-primary/20 transition-all hover:shadow-lg group">
+          <div
+            class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center text-purple-600 mb-6 group-hover:scale-110 transition-transform">
+            <i class="fas fa-calendar-check text-xl"></i>
+          </div>
+          <h4 class="text-xl font-bold text-slate-900 mb-3">Smart Scheduling</h4>
+          <p class="text-slate-600">Effortlessly manage appointments with calendar views and automated status tracking.
+          </p>
+        </div>
+
+        <!-- Feature 3 -->
+        <div
+          class="p-8 rounded-2xl bg-gray-50 border border-gray-100 hover:border-primary/20 transition-all hover:shadow-lg group">
+          <div
+            class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center text-green-600 mb-6 group-hover:scale-110 transition-transform">
+            <i class="fas fa-file-invoice-dollar text-xl"></i>
+          </div>
+          <h4 class="text-xl font-bold text-slate-900 mb-3">Billing & Invoicing</h4>
+          <p class="text-slate-600">Create professional invoices, track payments, and manage financial health.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Detailed Features / Why Choose Us -->
+  <section class="py-24 bg-slate-50 relative overflow-hidden">
+    <div class="absolute inset-0 opacity-5 pattern-dots pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <div class="animate-on-scroll">
+          <h2 class="text-primary font-semibold tracking-wide uppercase text-sm mb-3">Why MediCare?</h2>
+          <h3 class="text-3xl md:text-4xl font-bold text-slate-900 mb-6 leading-tight">Designed for the future of
+            healthcare.</h3>
+          <p class="text-lg text-slate-600 mb-8">We combine powerful automation with simple, intuitive design to help
+            you focus on what matters most: your patients.</p>
+
+          <ul class="space-y-6">
+            <li class="flex items-start gap-4">
+              <div
+                class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center text-green-600 flex-shrink-0 mt-1">
+                <i class="fas fa-check"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-slate-900 text-lg">Real-time Analytics</h4>
+                <p class="text-slate-600 mt-1">Make data-driven decisions with our interactive dashboards and reports.
+                </p>
+              </div>
+            </li>
+            <li class="flex items-start gap-4">
+              <div
+                class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 flex-shrink-0 mt-1">
+                <i class="fas fa-shield-alt"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-slate-900 text-lg">Bank-grade Security</h4>
+                <p class="text-slate-600 mt-1">HIPAA compliant data storage with end-to-end encryption for peace of
+                  mind.</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-4">
+              <div
+                class="w-10 h-10 rounded-full bg-purple-100 flex items-center justify-center text-purple-600 flex-shrink-0 mt-1">
+                <i class="fas fa-mobile-alt"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-slate-900 text-lg">Mobile First</h4>
+                <p class="text-slate-600 mt-1">Access your clinic anywhere, anytime from any device.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="relative animate-on-scroll delay-200">
+          <div
+            class="absolute inset-0 bg-gradient-to-tr from-primary to-secondary rounded-2xl rotate-3 opacity-20 blur-lg">
+          </div>
+          <img
+            src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1050&q=80"
+            alt="Doctor with tablet" class="relative rounded-2xl shadow-2xl w-full object-cover">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing" class="py-24 bg-white relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <h2 class="text-primary font-semibold tracking-wide uppercase text-sm mb-3">Simple Pricing</h2>
+        <h3 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Choose the plan that fits.</h3>
+
+        <!-- Pricing Toggle -->
+        <div class="flex justify-center mt-8">
+          <div class="bg-gray-100 p-1 rounded-full inline-flex relative">
+            <div class="w-full absolute inset-0 flex">
+              <div class="w-1/2 transition-all duration-300 rounded-full" id="priceToggleBg"></div>
+            </div>
+            <button
+              class="price-toggle relative z-10 px-6 py-2 rounded-full text-sm font-semibold text-slate-900 transition-colors"
+              data-mode="monthly">Monthly</button>
+            <button
+              class="price-toggle relative z-10 px-6 py-2 rounded-full text-sm font-semibold text-slate-500 hover:text-slate-900 transition-colors"
+              data-mode="annual">Annual <span class="text-xs text-green-600 font-bold ml-1">-20%</span></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+        <!-- Basic -->
+        <div
+          class="p-8 rounded-2xl border border-gray-100 bg-white hover:border-primary/20 hover:shadow-xl transition-all relative">
+          <h4 class="text-xl font-bold text-slate-900">Starter</h4>
+          <p class="text-sm text-slate-500 mt-2">Perfect for solo practitioners.</p>
+          <div class="my-6">
+            <span class="text-4xl font-bold text-slate-900 price" data-monthly="29">29</span>
+            <span class="text-slate-500">/ <span class="price-unit">month</span></span>
+          </div>
+          <a href="register.html"
+            class="block w-full py-3 rounded-xl border border-gray-200 text-slate-700 font-semibold text-center hover:bg-gray-50 transition-colors">Get
+            Started</a>
+          <ul class="mt-8 space-y-3 text-sm text-slate-600">
+            <li class="flex gap-3"><i class="fas fa-check text-green-500 mt-0.5"></i> Up to 500 Patients</li>
+            <li class="flex gap-3"><i class="fas fa-check text-green-500 mt-0.5"></i> Basic Appointments</li>
+            <li class="flex gap-3"><i class="fas fa-check text-green-500 mt-0.5"></i> Email Support</li>
+          </ul>
+        </div>
+
+        <!-- Pro -->
+        <div class="p-8 rounded-2xl border-2 border-primary bg-white shadow-xl relative transform md:-translate-y-4">
+          <div
+            class="absolute top-0 right-0 bg-primary text-white text-xs font-bold px-3 py-1 rounded-bl-xl rounded-tr-lg">
+            POPULAR</div>
+          <h4 class="text-xl font-bold text-slate-900">Professional</h4>
+          <p class="text-sm text-slate-500 mt-2">For growing clinics.</p>
+          <div class="my-6">
+            <span class="text-4xl font-bold text-slate-900 price" data-monthly="79">79</span>
+            <span class="text-slate-500">/ <span class="price-unit">month</span></span>
+          </div>
+          <a href="register.html"
+            class="block w-full py-3 rounded-xl bg-primary text-white font-semibold text-center hover:bg-primary-dark shadow-lg shadow-primary/30 transition-all">Get
+            Started</a>
+          <ul class="mt-8 space-y-3 text-sm text-slate-600">
+            <li class="flex gap-3"><i class="fas fa-check text-green-500 mt-0.5"></i> Unlimited Patients</li>
+            <li class="flex gap-3"><i class="fas fa-check text-green-500 mt-0.5"></i> Advanced Analytics</li>
+            <li class="flex gap-3"><i class="fas fa-check text-green-500 mt-0.5"></i> SMS Reminders</li>
+            <li class="flex gap-3"><i class="fas fa-check text-green-500 mt-0.5"></i> Priority Support</li>
+          </ul>
+        </div>
+
+        <!-- Enterprise -->
+        <div
+          class="p-8 rounded-2xl border border-gray-100 bg-white hover:border-primary/20 hover:shadow-xl transition-all">
+          <h4 class="text-xl font-bold text-slate-900">Hospital</h4>
+          <p class="text-sm text-slate-500 mt-2">For large organizations.</p>
+          <div class="my-6">
+            <span class="text-4xl font-bold text-slate-900">Custom</span>
+          </div>
+          <a href="#"
+            class="block w-full py-3 rounded-xl border border-gray-200 text-slate-700 font-semibold text-center hover:bg-gray-50 transition-colors">Contact
+            Sales</a>
+          <ul class="mt-8 space-y-3 text-sm text-slate-600">
+            <li class="flex gap-3"><i class="fas fa-check text-green-500 mt-0.5"></i> Multi-location</li>
+            <li class="flex gap-3"><i class="fas fa-check text-green-500 mt-0.5"></i> Custom Integrations</li>
+            <li class="flex gap-3"><i class="fas fa-check text-green-500 mt-0.5"></i> 24/7 Dedicated Support</li>
+            <li class="flex gap-3"><i class="fas fa-check text-green-500 mt-0.5"></i> SSO & Audit Logs</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section id="testimonials" class="py-24 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <h2 class="text-primary font-semibold tracking-wide uppercase text-sm mb-3">Testimonials</h2>
+        <h3 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Trusted by 500+ Clinics.</h3>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <div
+          class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-xl transition-all duration-300 group">
+          <div class="flex gap-1 text-yellow-400 mb-4"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+              class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+          <p class="text-slate-600 mb-6 italic">"MediCare has transformed how we manage our patient flow. The analytics
+            are a
+            game-changer for our small clinic."</p>
+          <div class="flex items-center gap-4">
+            <img src="https://randomuser.me/api/portraits/women/44.jpg"
+              class="w-12 h-12 rounded-full object-cover ring-2 ring-primary/20 group-hover:ring-primary transition-all"
+              alt="Dr. Sarah Johnson">
+            <div>
+              <div class="font-bold text-slate-900">Dr. Sarah Johnson</div>
+              <div class="text-xs text-slate-500">General Practitioner</div>
+            </div>
+          </div>
+        </div>
+        <div
+          class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-xl transition-all duration-300 group">
+          <div class="flex gap-1 text-yellow-400 mb-4"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+              class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+          <p class="text-slate-600 mb-6 italic">"Finally, a healthcare app that doesn't look like it was built in 1999.
+            The UI
+            is beautiful and intuitive."</p>
+          <div class="flex items-center gap-4">
+            <img src="https://randomuser.me/api/portraits/men/32.jpg"
+              class="w-12 h-12 rounded-full object-cover ring-2 ring-primary/20 group-hover:ring-primary transition-all"
+              alt="Mark Davis">
+            <div>
+              <div class="font-bold text-slate-900">Mark Davis</div>
+              <div class="text-xs text-slate-500">Clinic Manager</div>
+            </div>
+          </div>
+        </div>
+        <div
+          class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-xl transition-all duration-300 group">
+          <div class="flex gap-1 text-yellow-400 mb-4"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+              class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+          <p class="text-slate-600 mb-6 italic">"The billing module saved us hours of paperwork every week. Highly
+            recommended
+            for any medical practice."</p>
+          <div class="flex items-center gap-4">
+            <img src="https://randomuser.me/api/portraits/women/68.jpg"
+              class="w-12 h-12 rounded-full object-cover ring-2 ring-primary/20 group-hover:ring-primary transition-all"
+              alt="Dr. Emily Chen">
+            <div>
+              <div class="font-bold text-slate-900">Dr. Emily Chen</div>
+              <div class="text-xs text-slate-500">Pediatrician</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="py-24 bg-white">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-primary font-semibold tracking-wide uppercase text-sm mb-3">FAQ</h2>
+        <h3 class="text-3xl md:text-4xl font-bold text-slate-900">Common Questions</h3>
+      </div>
+
+      <div class="space-y-4">
+        <!-- Item 1 -->
+        <div class="faq-item border border-gray-200 rounded-2xl overflow-hidden transition-all hover:border-primary/30">
+          <button class="faq-q w-full flex justify-between items-center p-6 text-left focus:outline-none">
+            <span class="font-bold text-slate-900 text-lg">Is my data secure?</span>
+            <i class="fas fa-chevron-down text-slate-400 transition-transform duration-300"></i>
+          </button>
+          <div class="faq-a hidden bg-gray-50 px-6 pb-6 text-slate-600">
+            Yes. We use industry-standard encryption protocols (AES-256) and strictly adhere to HIPAA compliance
+            guidelines to ensure patient data is never compromised.
+          </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="faq-item border border-gray-200 rounded-2xl overflow-hidden transition-all hover:border-primary/30">
+          <button class="faq-q w-full flex justify-between items-center p-6 text-left focus:outline-none">
+            <span class="font-bold text-slate-900 text-lg">Can I migrate from another system?</span>
+            <i class="fas fa-chevron-down text-slate-400 transition-transform duration-300"></i>
+          </button>
+          <div class="faq-a hidden bg-gray-50 px-6 pb-6 text-slate-600">
+            Absolutely. Our team provides free migration support for Pro and Enterprise plans to help you move your data
+            seamlessly.
+          </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="faq-item border border-gray-200 rounded-2xl overflow-hidden transition-all hover:border-primary/30">
+          <button class="faq-q w-full flex justify-between items-center p-6 text-left focus:outline-none">
+            <span class="font-bold text-slate-900 text-lg">Is there a free trial?</span>
+            <i class="fas fa-chevron-down text-slate-400 transition-transform duration-300"></i>
+          </button>
+          <div class="faq-a hidden bg-gray-50 px-6 pb-6 text-slate-600">
+            Yes, we offer a 14-day free trial with full access to all features. No credit card required.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Latest Insights -->
+  <section class="py-24 bg-white relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 animate-on-scroll">
+        <h2 class="text-primary font-semibold tracking-wide uppercase text-sm mb-3">Insights</h2>
+        <h3 class="text-3xl md:text-4xl font-bold text-slate-900">Latest from the blog</h3>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <!-- Blog 1 -->
+        <article
+          class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 group animate-on-scroll">
+          <div class="relative h-48 overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60"
+              alt="Telemedicine"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+            <div class="absolute top-4 left-4 bg-primary text-white text-xs font-bold px-3 py-1 rounded-full">Technology
+            </div>
+          </div>
+          <div class="p-6">
+            <div class="text-sm text-slate-500 mb-2">Mar 15, 2026</div>
+            <h4 class="text-xl font-bold text-slate-900 mb-3 group-hover:text-primary transition-colors">The Future of
+              Telemedicine</h4>
+            <p class="text-slate-600 mb-4">How virtual consultations are reshaping patient care delivery worldwide.</p>
+            <a href="#" class="inline-flex items-center text-primary font-semibold hover:text-primary-dark">Read More <i
+                class="fas fa-arrow-right ml-2 text-xs"></i></a>
+          </div>
+        </article>
+
+        <!-- Blog 2 -->
+        <article
+          class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 group animate-on-scroll delay-100">
+          <div class="relative h-48 overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1505751172876-fa1923c5c528?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60"
+              alt="Healthcare Analytics"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+            <div class="absolute top-4 left-4 bg-secondary text-white text-xs font-bold px-3 py-1 rounded-full">
+              Analytics</div>
+          </div>
+          <div class="p-6">
+            <div class="text-sm text-slate-500 mb-2">Mar 10, 2026</div>
+            <h4 class="text-xl font-bold text-slate-900 mb-3 group-hover:text-primary transition-colors">Data-Driven
+              Diagnosis</h4>
+            <p class="text-slate-600 mb-4">Leveraging big data to predict and prevent chronic diseases effectively.</p>
+            <a href="#" class="inline-flex items-center text-primary font-semibold hover:text-primary-dark">Read More <i
+                class="fas fa-arrow-right ml-2 text-xs"></i></a>
+          </div>
+        </article>
+
+        <!-- Blog 3 -->
+        <article
+          class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 group animate-on-scroll delay-200">
+          <div class="relative h-48 overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1532938911079-1b06ac7ceec7?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60"
+              alt="Patient Care"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+            <div class="absolute top-4 left-4 bg-green-500 text-white text-xs font-bold px-3 py-1 rounded-full">Care
+            </div>
+          </div>
+          <div class="p-6">
+            <div class="text-sm text-slate-500 mb-2">Mar 05, 2026</div>
+            <h4 class="text-xl font-bold text-slate-900 mb-3 group-hover:text-primary transition-colors">Patient-First
+              Approach</h4>
+            <p class="text-slate-600 mb-4">Why empathy remains the most critical tool in a doctor's kit.</p>
+            <a href="#" class="inline-flex items-center text-primary font-semibold hover:text-primary-dark">Read More <i
+                class="fas fa-arrow-right ml-2 text-xs"></i></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trusted Partners -->
+  <section class="py-12 bg-slate-50 border-t border-gray-200 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 mb-8 text-center">
+      <p class="text-sm font-semibold text-slate-500 uppercase tracking-widest">Trusted by leading healthcare
+        institutions</p>
+    </div>
+    <div
+      class="flex gap-16 animate-float items-center justify-center opacity-60 grayscale hover:grayscale-0 transition-all duration-500 flex-wrap">
+      <i class="fas fa-hospital text-4xl"></i>
+      <i class="fas fa-university text-4xl"></i>
+      <i class="fas fa-heartbeat text-4xl"></i>
+      <i class="fas fa-user-md text-4xl"></i>
+      <i class="fas fa-clinic-medical text-4xl"></i>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-24 bg-slate-900 relative overflow-hidden">
+    <div class="absolute inset-0">
+      <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 rounded-full bg-primary/20 blur-3xl"></div>
+      <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-secondary/20 blur-3xl"></div>
+    </div>
+    <div class="max-w-4xl mx-auto px-4 text-center relative z-10">
+      <h2 class="text-3xl md:text-5xl font-bold text-white mb-6">Ready to upgrade your clinic?</h2>
+      <p class="text-xl text-slate-300 mb-10">Join thousands of healthcare professionals who trust MediCare.</p>
+      <a href="register.html"
+        class="inline-block px-10 py-4 rounded-full bg-white text-slate-900 font-bold hover:bg-gray-100 transition-all shadow-xl hover:shadow-2xl hover:-translate-y-1">Get
+        Started Now</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-300 pt-20 pb-10 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-4 gap-12 mb-16">
+        <div class="col-span-1 md:col-span-2">
+          <a href="#" class="flex items-center gap-2 mb-6">
+            <div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center text-white font-bold">M</div>
+            <span class="font-bold text-xl text-white">MediCare</span>
+          </a>
+          <p class="text-slate-400 mb-8 max-w-sm leading-relaxed">
+            Empowering healthcare providers with intelligent tools to manage clinics, patients, and billing seamlessly.
+          </p>
+          <div class="flex gap-4">
+            <a href="#"
+              class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-primary hover:text-white transition-all"><i
+                class="fab fa-twitter"></i></a>
+            <a href="#"
+              class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-primary hover:text-white transition-all"><i
+                class="fab fa-linkedin-in"></i></a>
+            <a href="#"
+              class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-primary hover:text-white transition-all"><i
+                class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="text-white font-bold mb-6">Company</h4>
+          <ul class="space-y-4">
+            <li><a href="about.html" class="premium-footer-link hover:text-white transition-colors">About Us</a></li>
+            <li><a href="services.html" class="premium-footer-link hover:text-white transition-colors">Services</a></li>
+            <li><a href="careers.html" class="premium-footer-link hover:text-white transition-colors">Careers</a></li>
+            <li><a href="contact.html" class="premium-footer-link hover:text-white transition-colors">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-white font-bold mb-6">Stay Updated</h4>
+          <p class="text-slate-400 text-sm mb-4">Subscribe to our newsletter for the latest healthcare tech news.</p>
+          <form class="flex gap-2">
+            <input type="email" placeholder="Enter your email"
+              class="bg-slate-800 border border-slate-700 text-white px-4 py-2 rounded-lg w-full focus:outline-none focus:border-primary">
+            <button type="submit"
+              class="bg-primary hover:bg-primary-dark text-white px-4 py-2 rounded-lg transition-colors"><i
+                class="fas fa-paper-plane"></i></button>
+          </form>
+        </div>
+      </div>
+
+      <div class="pt-8 border-t border-slate-800 flex flex-col md:flex-row justify-between items-center gap-4">
+        <p class="text-sm">© 2026 MediCare Solutions. All rights reserved.</p>
+        <div class="flex gap-8 text-sm">
+          <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+          <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+          <a href="#" class="hover:text-white transition-colors">Cookie Settings</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="assets/js/landing.js"></script>
+</body>
+
+</html>

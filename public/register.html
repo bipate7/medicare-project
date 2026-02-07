@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register - MediCare</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: { colors: { primary: '#4F46E5', secondary: '#ec4899' }, fontFamily: { sans: ['Outfit', 'sans-serif'] } } } }
+  </script>
+</head>
+
+<body class="bg-gray-50 text-slate-900 antialiased font-sans">
+
+  <div class="auth-split-layout">
+    <!-- Form Side -->
+    <div class="flex flex-col justify-center px-4 sm:px-6 lg:flex-none lg:px-20 xl:px-24 bg-white relative">
+      <a href="index.html" class="absolute top-8 left-8 flex items-center gap-2 group">
+        <div
+          class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center text-white font-bold group-hover:scale-110 transition-transform">
+          M</div>
+        <span class="font-bold text-xl tracking-tight text-slate-900">MediCare</span>
+      </a>
+
+      <div class="mx-auto w-full max-w-sm lg:w-96 animate-fade-in">
+        <div>
+          <h2 class="mt-6 text-3xl font-bold tracking-tight text-slate-900">Create your account</h2>
+          <p class="mt-2 text-sm text-slate-600">
+            Already have an account?
+            <a href="login.html" class="font-medium text-primary hover:text-primary-dark">Sign in</a>
+          </p>
+        </div>
+
+        <div class="mt-8">
+          <form id="registerForm" class="space-y-6">
+            <div>
+              <label for="name" class="block text-sm font-medium text-slate-700">Full Name</label>
+              <div class="mt-1">
+                <input id="name" name="name" type="text" required
+                  class="glass-input block w-full rounded-xl px-3 py-2 shadow-sm focus:outline-none sm:text-sm"
+                  placeholder="Dr. Alex Morgan">
+              </div>
+            </div>
+
+            <div>
+              <label for="email" class="block text-sm font-medium text-slate-700">Email address</label>
+              <div class="mt-1">
+                <input id="email" name="email" type="email" autocomplete="email" required
+                  class="glass-input block w-full rounded-xl px-3 py-2 shadow-sm focus:outline-none sm:text-sm"
+                  placeholder="you@clinic.com">
+              </div>
+            </div>
+
+            <div>
+              <label for="password" class="block text-sm font-medium text-slate-700">Password</label>
+              <div class="mt-1">
+                <input id="password" name="password" type="password" required minlength="6"
+                  class="glass-input block w-full rounded-xl px-3 py-2 shadow-sm focus:outline-none sm:text-sm"
+                  placeholder="At least 6 characters">
+              </div>
+            </div>
+
+            <div id="alert" class="hidden rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+            </div>
+
+            <div>
+              <button type="submit"
+                class="flex w-full justify-center rounded-xl border border-transparent bg-primary px-4 py-3 text-sm font-medium text-white shadow-sm hover:bg-primary-dark focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 transition-transform active:scale-95">Create
+                Account</button>
+            </div>
+          </form>
+
+          <div class="mt-6">
+            <div class="relative">
+              <div class="absolute inset-0 flex items-center">
+                <div class="w-full border-t border-gray-300"></div>
+              </div>
+              <div class="relative flex justify-center text-sm">
+                <span class="bg-white px-2 text-gray-500">Or sign up with</span>
+              </div>
+            </div>
+
+            <div class="mt-6 grid grid-cols-2 gap-3">
+              <a href="#"
+                class="flex w-full items-center justify-center rounded-xl border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50 transition-all hover:scale-105">
+                <i class="fab fa-google text-red-500 mr-2"></i> Google
+              </a>
+              <a href="#"
+                class="flex w-full items-center justify-center rounded-xl border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50 transition-all hover:scale-105">
+                <i class="fab fa-apple text-black mr-2"></i> Apple
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Image Side -->
+    <div class="relative hidden w-full flex-1 lg:block auth-image-side overflow-hidden">
+      <img class="absolute inset-0 h-full w-full object-cover animate-scale-slow"
+        src="https://images.unsplash.com/photo-1551076805-e1869033e561?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80"
+        alt="Team working">
+      <div class="absolute inset-0 bg-primary/20 mix-blend-multiply"></div>
+
+      <!-- Animated Shapes -->
+      <div class="absolute top-0 right-0 w-96 h-96 bg-primary/30 rounded-full blur-3xl animate-float"></div>
+      <div
+        class="absolute bottom-0 left-0 w-full h-full bg-gradient-to-t from-slate-900/90 via-slate-900/40 to-transparent flex items-end p-24">
+        <div class="text-white relative z-10 animate-slide-up">
+          <div class="text-2xl font-bold mb-2">Join 5,000+ Clinics.</div>
+          <p class="text-lg text-slate-200">Start your journey towards a more efficient practice today.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="assets/js/auth.js"></script>
+</body>
+
+</html>

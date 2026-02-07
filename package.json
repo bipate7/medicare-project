@@ -1,0 +1,24 @@
+{
+  "name": "medicare-advanced-healthcare-solutions",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "nodemon server/index.js",
+    "start": "node server/index.js",
+    "lint": "node --check server/index.js && node --check server/lib/db.js && node --check server/lib/auth.js && node --check server/lib/validators.js && node --check server/routes/auth.js && node --check server/routes/patients.js && node --check server/routes/appointments.js && node --check server/routes/prescriptions.js && node --check server/routes/invoices.js && node --check server/routes/analytics.js && node --check server/routes/geo.js && node --check server/routes/public.js && node --check public/assets/js/api.js && node --check public/assets/js/auth.js && node --check public/assets/js/landing.js && node --check public/assets/js/dashboard.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "express": "^4.21.2",
+    "helmet": "^7.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "nanoid": "^5.1.2",
+    "sqlite": "^5.1.1",
+    "sqlite3": "^5.1.7",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
+  }
+}
